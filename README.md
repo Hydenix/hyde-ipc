@@ -1,4 +1,4 @@
-# hydenix-hyde-ipc
+# hyde-ipc
 
 An optional [hydenix](https://github.com/Hydenix/shell) extension for
 [HyDE-Project/hyde-ipc](https://github.com/HyDE-Project/hyde-ipc): hyde-ipc Hyprland IPC daemon.
@@ -13,11 +13,11 @@ Builds the `hyde-ipc` CLI with the nixpkgs Rust toolchain.
 Nothing is enabled by default. Add the module to your Home Manager config and switch it on:
 
 ```nix
-# flake.nix (tack: add `hydenix-hyde-ipc` to your .tack/pins.toml)
-inputs.hydenix-hyde-ipc.url = "github:Hydenix/hyde-ipc";
+# flake.nix (tack: add `hyde-ipc` to your .tack/pins.toml)
+inputs.hyde-ipc.url = "github:Hydenix/hyde-ipc";
 
 # home-manager
-imports = [ inputs.hydenix-hyde-ipc.homeModules.default ];
+imports = [ inputs.hyde-ipc.homeModules.default ];
 hydenix.extensions.hyde-ipc.enable = true;
 ```
 
