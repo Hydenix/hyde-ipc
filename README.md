@@ -1,32 +1,95 @@
-# hyde-ipc
+<p align="center">
+  <img alt="header" src="https://shieldcn.dev/header/glow.svg?title=hyde-ipc&amp;subtitle=Hyprland+IPC+client+for+HyDE&amp;logo=https%3A%2F%2Fraw.githubusercontent.com%2FHydenix%2F.github%2Fmain%2Fimg%2Fhydenix-icon-snowflake-hex-dark.svg&amp;mode=dark" />
+</p>
 
-An optional [hydenix](https://github.com/Hydenix/shell) extension for
-[HyDE-Project/hyde-ipc](https://github.com/HyDE-Project/hyde-ipc): hyde-ipc Hyprland IPC daemon.
+<p align="center">
+  <a href="https://github.com/Hydenix/hyde-ipc"><img alt="GitHub stars" src="https://shieldcn.dev/github/Hydenix/hyde-ipc/stars.svg" /></a>
+  <a href="https://github.com/Hydenix/hyde-ipc/commits"><img alt="Last commit" src="https://shieldcn.dev/github/Hydenix/hyde-ipc/last-commit.svg" /></a>
+  <a href="https://github.com/Hydenix/hyde-ipc/actions/workflows/check.yml"><img alt="CI status" src="https://github.com/Hydenix/hyde-ipc/actions/workflows/check.yml/badge.svg" /></a>
+</p>
 
-The upstream source is not copied here. It is downloaded at the revision pinned in
-`.tack/pins.lock.json` and packaged by Nix. Upstream's own license applies to it.
+## Overview
 
-Builds the `hyde-ipc` CLI with the nixpkgs Rust toolchain.
+An optional [hydenix](https://github.com/Hydenix/shell) extension for [HyDE-Project/hyde-ipc](https://github.com/HyDE-Project/hyde-ipc). It installs the `hyde-ipc` command-line client for Hyprland IPC.
 
-## Use
+- 🔗 Hyprland IPC from the command line
+- 🦀 Built with the nixpkgs Rust toolchain
+- 🔌 Off until you enable it
 
-Nothing is enabled by default. Add the module to your Home Manager config and switch it on:
+## Usage
+
+Nothing is enabled by default.
+
+### With flakes (`flake.lock`)
+
+No tack needed. Add the input to your `flake.nix`:
 
 ```nix
-# flake.nix (tack: add `hyde-ipc` to your .tack/pins.toml)
-inputs.hyde-ipc.url = "github:Hydenix/hyde-ipc";
-
-# home-manager
-imports = [ inputs.hyde-ipc.homeModules.default ];
-hydenix.extensions.hyde-ipc.enable = true;
+inputs = {
+  hydenix.url = "github:Hydenix/shell";
+  hyde-ipc.url = "github:Hydenix/hyde-ipc";
+};
 ```
+
+```sh
+nix flake lock            # records the version in flake.lock
+nix flake update hyde-ipc   # later: move to the newest commit
+```
+
+### With tack (`.tack/pins.toml`)
+
+```toml
+[inputs.hyde-ipc]
+url = "github:Hydenix/hyde-ipc"
+```
+
+```sh
+tack update hyde-ipc
+```
+
+### Enable it
+
+In your Home Manager config:
+
+```nix
+{ inputs, ... }:
+{
+  imports = [ inputs.hyde-ipc.homeModules.default ];
+  hydenix.extensions.hyde-ipc.enable = true;
+}
+```
+
+Your module needs `inputs` passed in through `home-manager.extraSpecialArgs = { inherit inputs; };`, which the hydenix template already does.
+
+## Options
+
+All options live under `hydenix.extensions.hyde-ipc`.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enable` | `false` | Turn the extension on |
+| `package` | this flake's package | Package to install from |
 
 The package is also available as `packages.<system>.default` and `overlays.default`.
 
-## Develop
+## Development
 
 ```sh
 nix build            # build into ./result
 nix develop          # dev shell (or `direnv allow`)
 tack update src      # move to upstream's newest commit, then commit the lock
 ```
+
+## License
+
+The upstream source is not copied here. It is downloaded at the revision pinned in `.tack/pins.lock.json` and packaged by Nix. Upstream's own license applies to it.
+
+## Contributing
+
+1. Fork this repository.
+2. Create a branch and make your change in your fork.
+3. Open a pull request against this repository.
+
+<p align="center">
+  <a href="https://github.com/Hydenix/hyde-ipc/graphs/contributors"><img alt="contributors" src="https://shieldcn.dev/contributors/Hydenix/hyde-ipc.svg?mode=dark" /></a>
+</p>
