@@ -30,6 +30,5 @@ in
 {
   flake = {
     modules.homeManager.hyde-ipc = module;
-    homeModules.default = module;
   };
 }
